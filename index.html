@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة الشعلة للاختبارات</title>
+<meta name="description" content="منصة التدريب على الاختبارات الإلكترونية في اللغة العربية – مؤسسة الشعلة للتعليم والتطوير">
+<link rel="icon" href="1796660047711_image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf4,#1a1110);--card:light-dark(#ffffff,#26191a);--ink:light-dark(#2a1416,#f6ece6);--mute:light-dark(#6f5a58,#c2aba6);--line:light-dark(#ecdcd2,#3e2b2b);--deep:#7a1426;--deep2:light-dark(#7a1426,#e2667a);--flame:#e8611a;--gold:#f2b632;--ok:light-dark(#1f7a4d,#5fd39a);--bad:light-dark(#b3261e,#ff8a80);--soft:light-dark(#fbefe6,#2f1f1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{min-height:46px;padding:0 22px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.btn.pri{background:var(--deep);border-color:var(--deep);color:#fff}
+.btn.fl{background:var(--flame);border-color:var(--flame);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.poem{font-family:Amiri,serif;font-size:1.15em}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.1;margin:8px 0 14px;text-wrap:balance;font-weight:800}
+.hero .sch{font-size:19px;font-weight:700;color:var(--gold)}
+.brand{display:flex;align-items:center;gap:14px}.lg{flex:none;background:#fff;border-radius:16px;padding:8px 10px;display:grid;place-items:center}.lg img{display:block;height:76px;width:auto}
+.bar .lgs{height:38px;width:auto;background:#fff;border-radius:8px;padding:3px}
+.hero p{margin:0 0 22px;max-width:56ch;color:#f6dcd6}
+.hero label{display:block;font-weight:700;margin-bottom:6px}
+.namebox{display:flex;gap:10px;flex-wrap:wrap}
+.namebox input{flex:1 1 220px;min-height:48px;border-radius:12px;border:0;padding:0 16px;font-size:16px;background:#fff;color:#2a1416}
+.hero .hint{font-size:14px;color:#e7bfb7;margin-top:8px}
+.art{position:relative;min-height:340px}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.flick{transform-origin:50% 90%;animation:fl 2.6s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:scale(1,1)}50%{transform:scale(.97,1.04)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.art{min-height:220px;order:-1}}
+</style>
+<header class="hero band" id="home-hero">
+  <div class="wrap">
+    <div>
+      <div class="brand"><span class="lg"><img src="1796660047711_image.png" alt="شعار مؤسسة الشعلة للتعليم والتطوير" id="logo"></span><div class="sch">مؤسسة الشعلة للتعليم والتطوير</div></div>
+      <h1>منصة التدريب على الاختبارات الإلكترونية في اللغة العربية</h1>
+      <p>اختبارات تدريبية لطلبة الصفوف من الخامس إلى الثاني عشر، تحاكي نمط الاختبارات الإلكترونية: مؤقّت، ولوحة أرقام الأسئلة، وعلامة للمراجعة، ثم نتيجة فورية مع شرح كل إجابة.</p>
+      <label for="sname">اسم الطالب (اختياري)</label>
+      <div class="namebox">
+        <input id="sname" type="text" placeholder="اكتب اسمك ليظهر في شاشة الاختبار" autocomplete="name">
+        <a class="btn fl" href="#grades" style="display:inline-flex;align-items:center;text-decoration:none">اختر صفّك</a>
+      </div>
+      <div class="hint">لا يلزم رقم طالب ولا كلمة مرور.</div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 -20 400 360" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#f2b632" stop-opacity=".45"/><stop offset="1" stop-color="#f2b632" stop-opacity="0"/></radialGradient>
+          <linearGradient id="fo" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8611a"/><stop offset="1" stop-color="#f2b632"/></linearGradient>
+          <linearGradient id="fi" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f2b632"/><stop offset="1" stop-color="#fff3c4"/></linearGradient>
+          <linearGradient id="bk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f3e3da"/></linearGradient>
+        </defs>
+        <circle cx="200" cy="165" r="160" fill="url(#glow)"/>
+        <!-- open book -->
+        <path d="M60 250 Q130 228 200 252 Q270 228 340 250 L340 300 Q270 280 200 304 Q130 280 60 300Z" fill="#5a0e1c"/>
+        <path d="M70 244 Q135 222 196 246 L196 292 Q135 270 70 290Z" fill="url(#bk)"/>
+        <path d="M330 244 Q265 222 204 246 L204 292 Q265 270 330 290Z" fill="url(#bk)"/>
+        <g stroke="#d9c3b8" stroke-width="3" stroke-linecap="round">
+          <path d="M90 252 Q135 238 180 256"/><path d="M90 266 Q135 252 180 270"/>
+          <path d="M220 256 Q265 238 310 252"/><path d="M220 270 Q265 252 310 266"/>
+        </g>
+        <!-- torch -->
+        <path d="M178 150 L222 150 L210 236 L190 236Z" fill="#f2b632"/>
+        <path d="M200 150 L222 150 L210 236 L200 236Z" fill="#c98a12"/>
+        <rect x="170" y="140" width="60" height="14" rx="5" fill="#fff3c4"/>
+        <g class="flick">
+          <path d="M200 20 C232 60 252 88 240 116 C232 134 218 142 200 142 C182 142 166 132 160 114 C152 92 170 72 182 56 C184 74 192 82 198 84 C194 62 196 42 200 20Z" fill="url(#fo)"/>
+          <path d="M202 66 C220 90 226 106 218 122 C212 134 192 136 184 124 C176 110 186 96 192 88 C194 98 200 102 204 102 C202 90 200 80 202 66Z" fill="url(#fi)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<style>
+#grades h2{font-size:32px;line-height:1.1;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.gcard{text-align:start;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;gap:6px;transition:border-color .2s,transform .2s}
+.gcard:hover{border-color:var(--flame);transform:translateY(-2px)}
+.gcard .gn{font-size:26px;font-weight:800;color:var(--deep2);line-height:1.2}
+.gcard .meta{color:var(--mute);font-size:15px}
+.gcard .best{font-size:14px;font-weight:700;color:var(--ok)}
+.gcard .go{margin-top:6px;font-weight:700;color:var(--flame)}
+.note{font-size:14px;color:var(--mute);margin-top:20px}
+</style>
+<main id="home">
+  <section class="band" id="grades">
+    <div class="wrap">
+      <h2>اختر صفّك الدراسي</h2>
+      <p class="sub">مادة اللغة العربية · اختبار تدريبي لكل صف يشمل الفهم القرائي والنحو والصرف والإملاء والبلاغة والأدب.</p>
+      <div class="grid" id="ggrid"></div>
+      <p class="note">الأسئلة نموذجية من إعداد المنصة لأغراض التدريب، وتُحدَّث وتُضاف إليها اختبارات أخرى تباعًا.</p>
+    </div>
+  </section>
+</main>
+
+<style>
+.exam{min-height:100vh;display:flex;flex-direction:column}
+.bar{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px max(3vw,14px)}
+.bar .t{font-weight:800;font-size:17px;flex:1 1 220px}
+.bar .who{font-size:15px;color:#f6dcd6}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;background:rgba(255,255,255,.14);border-radius:10px;padding:4px 14px;white-space:nowrap}
+.timer.low{background:var(--flame)}
+.ebody{flex:1;display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;padding:20px max(3vw,14px);max-width:1240px;width:100%;margin:0 auto}
+.nav{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;align-self:start;position:sticky;top:80px}
+.nav h3{margin:0 0 10px;font-size:16px}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.nums button{height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;position:relative}
+.nums button.ans{background:var(--deep);border-color:var(--deep);color:#fff}
+.nums button.cur{outline:3px solid var(--flame);outline-offset:1px}
+.nums button.flg::after{content:"";position:absolute;top:-5px;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--card)}
+.legend{display:grid;gap:4px;margin-top:14px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:6px;vertical-align:middle;border:1.5px solid var(--line)}
+.prog{height:8px;background:var(--soft);border-radius:8px;margin:12px 0 4px;overflow:hidden}
+.prog span{display:block;height:100%;background:var(--flame);width:0;transition:width .3s}
+.qcard{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px)}
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.chip{font-size:14px;font-weight:700;background:var(--soft);color:var(--deep2);border-radius:20px;padding:3px 12px}
+.flagbtn{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-weight:700}
+.flagbtn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1416}
+.passage{background:var(--soft);border-radius:14px;padding:14px 18px;margin-bottom:16px;border-inline-start:5px solid var(--flame)}
+.passage summary{font-weight:700;cursor:pointer;min-height:32px}
+.passage .ptxt{margin-top:8px;white-space:pre-line}
+.qtext{font-size:20px;font-weight:700;margin:6px 0 4px;line-height:1.6}
+.qtype{font-size:14px;color:var(--mute);margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:start;min-height:54px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:17px}
+.opt .k{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-weight:800;font-size:15px}
+.opt.sel{border-color:var(--deep2);background:var(--soft)}
+.opt.sel .k{background:var(--deep);border-color:var(--deep);color:#fff}
+.opt.multi .k{border-radius:7px}
+.qfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:22px}
+@media(max-width:820px){.ebody{grid-template-columns:1fr}.nav{position:static;order:2}.nums{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}}
+</style>
+<section id="exam" class="exam" hidden>
+  <div class="bar">
+    <img class="lgs" id="blogo" alt="" aria-hidden="true"><div class="t" id="etitle"></div>
+    <div class="who" id="ewho"></div>
+    <div class="timer" id="etimer" aria-live="off">00:00</div>
+    <button class="btn fl" id="bsubmit" style="min-height:40px">تسليم الاختبار</button>
+  </div>
+  <div class="ebody">
+    <aside class="nav" aria-label="أرقام الأسئلة">
+      <h3>الأسئلة</h3>
+      <div class="nums" id="nums"></div>
+      <div class="prog"><span id="pbar"></span></div>
+      <div id="ptxt" style="font-size:14px;color:var(--mute)"></div>
+      <div class="legend">
+        <div><i style="background:var(--deep);border-color:var(--deep)"></i>تمت الإجابة</div>
+        <div><i></i>لم تتم الإجابة</div>
+        <div><i style="background:var(--gold);border-color:var(--gold);border-radius:50%"></i>معلَّم للمراجعة</div>
+      </div>
+    </aside>
+    <div class="qcard" id="qcard"></div>
+  </div>
+</section>
+
+<style>
+.res h2{font-size:clamp(32px,4vw,44px);line-height:1.1;margin:0 0 6px}
+.rtop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-bottom:28px}
+.ring{width:180px;height:180px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--flame) calc(var(--p)*1%),var(--soft) 0)}
+.ring div{width:140px;height:140px;border-radius:50%;background:var(--bg);display:grid;place-items:center;text-align:center}
+.ring b{font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.secs{display:grid;gap:10px;max-width:560px}
+.srow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.srow .tr{height:12px;background:var(--soft);border-radius:8px;overflow:hidden}
+.srow .tr span{display:block;height:100%;background:var(--deep2)}
+.srow .n{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rev{display:grid;gap:12px;margin-top:20px}
+.ritem{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;border-inline-start:6px solid var(--bad)}
+.ritem.good{border-inline-start-color:var(--ok)}
+.ritem .rq{font-weight:700}
+.ritem .ra{font-size:15px;margin-top:4px}
+.ritem .ex{font-size:15px;color:var(--mute);margin-top:6px}
+.racts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+@media(max-width:600px){.rtop{grid-template-columns:1fr;justify-items:center;text-align:center}}
+</style>
+<section id="result" class="res band" hidden>
+  <div class="wrap" id="rwrap"></div>
+</section>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(20,6,8,.55);display:grid;place-items:center;padding:16px;z-index:20}
+.mbox{background:var(--card);border-radius:18px;padding:24px;max-width:440px;width:100%}
+.mbox h3{margin:0 0 8px;font-size:22px}
+.mbox .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+footer{background:var(--deep);color:#f6dcd6;text-align:center;padding:22px 16px;font-size:15px}
+footer b{color:#fff}
+</style>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="mbox"><h3 id="mtitle"></h3><div id="mtext"></div><div class="acts" id="macts"></div></div>
+</div>
+
+<footer>
+  <div>مؤسسة الشعلة للتعليم والتطوير · منصة التدريب على الاختبارات الإلكترونية</div>
+  <div>تصميم وتطوير: <b>أ. أحمد الملحم</b></div>
+</footer>
+
+<script>
+{
+/* ============ بنك الأسئلة ============
+   لكل صف: title, minutes, passage (نص القراءة), questions.
+   نوع السؤال t: "mcq" اختيار من متعدد | "tf" صح أو خطأ | "multi" اختر أكثر من إجابة
+   s: المهارة، q: نص السؤال، o: الخيارات، a: رقم الإجابة الصحيحة (يبدأ من 0) أو مصفوفة للمتعدد، e: الشرح
+   p:1 يعني أن السؤال مرتبط بنص القراءة */
+const EXAMS={
+5:{title:"اختبار تدريبي – اللغة العربية",minutes:20,ptitle:"النخلة رمز العطاء",
+passage:"النخلةُ شجرةٌ مباركةٌ، عرفها أهلُ الإماراتِ منذ القِدَم، فكانوا يأكلون من ثمرِها، ويصنعون من سعفِها الحُصُرَ والسِّلالَ، ويبنون من جذوعِها بيوتَهم.\nوما زالتِ النخلةُ إلى اليومِ رمزًا للعطاءِ والصبر؛ فهي تتحمّلُ حرارةَ الصيفِ وقلّةَ الماء، وتمنحُ الناسَ ثمرًا حلوًا كلَّ عام. ولذلك حرصَ المغفورُ له الشيخ زايد بن سلطان آل نهيان، طيّبَ اللهُ ثراه، على زراعةِ النخيلِ في أرجاءِ الدولة.",
+questions:[
+{s:"الفهم القرائي",p:1,t:"mcq",q:"ماذا صنع أهلُ الإماراتِ من سعفِ النخيل؟",o:["الحُصُر والسِّلال","البيوت","القوارب","الأبواب"],a:0,e:"ورد في النص: «ويصنعون من سعفِها الحُصُرَ والسِّلالَ»، أما البيوت فمن الجذوع."},
+{s:"الفهم القرائي",p:1,t:"mcq",q:"ما الفكرة الرئيسة للنص؟",o:["النخلة رمز العطاء في حياة أهل الإمارات","طريقة زراعة النخيل","أنواع التمور","حرارة فصل الصيف"],a:0,e:"يدور النص كله حول مكانة النخلة وعطائها في حياة أهل الإمارات."},
+{s:"الفهم القرائي",p:1,t:"tf",q:"تحتاجُ النخلةُ إلى كمياتٍ كبيرةٍ من الماءِ لتعيش.",a:1,e:"خطأ؛ فالنص يذكر أنها تتحمّل قلّة الماء."},
+{s:"المفردات",p:1,t:"mcq",q:"معنى كلمة «أرجاء» في النص:",o:["نواحي وأطراف","بيوت","بحار","جبال"],a:0,e:"الأرجاء جمع رَجا، وهي النواحي والأطراف."},
+{s:"النحو",t:"mcq",q:"اختر الجملة الاسمية:",o:["الطالبُ مجتهدٌ","كتبَ الطالبُ الدرسَ","يقرأُ أحمدُ القصةَ","ذهبتْ مريمُ إلى المدرسة"],a:0,e:"الجملة الاسمية تبدأ باسم: «الطالبُ مجتهدٌ»."},
+{s:"النحو",t:"mcq",q:"الفاعل في جملة «شربَ الطفلُ الحليبَ» هو:",o:["الطفلُ","الحليبَ","شربَ","لا يوجد فاعل"],a:0,e:"الفاعل من قام بالفعل، وهو «الطفلُ» مرفوع بالضمة."},
+{s:"النحو",t:"multi",q:"اختر حرفَي الجرّ في جملة «سافرتُ إلى دبي بالطائرة»:",o:["إلى","الباء في «بالطائرة»","سافرتُ","دبي"],a:[0,1],e:"«إلى» و«الباء» حرفا جر."},
+{s:"الصرف",t:"mcq",q:"جمع كلمة «كتاب» هو:",o:["كُتُب","كاتِب","مكتبة","كتابان"],a:0,e:"«كتابان» مثنى، و«كُتُب» جمع تكسير."},
+{s:"الإملاء",t:"mcq",q:"الكلمة التي تنتهي بتاءٍ مربوطة:",o:["مدرسة","بيت","صوت","سكت"],a:0,e:"التاء المربوطة تُنطق هاءً عند الوقف: «مدرسه»."},
+{s:"الإملاء",t:"mcq",q:"الكلمة التي تحتوي على لامٍ شمسية:",o:["الشمس","القمر","الكتاب","البحر"],a:0,e:"اللام الشمسية تُكتب ولا تُنطق، ويُشدَّد الحرف بعدها: «الشَّمس»."},
+{s:"الإملاء",t:"tf",q:"الهمزة في كلمة «أحمد» همزةُ قطع.",a:0,e:"صح؛ فهي تُنطق في بداية الكلام ووسطه وتُكتب عليها الهمزة."},
+{s:"المفردات",t:"mcq",q:"ضدّ كلمة «الصدق»:",o:["الكذب","الأمانة","الوفاء","الشجاعة"],a:0,e:"الكذب ضد الصدق."}
+]},
+6:{title:"اختبار تدريبي – اللغة العربية",minutes:20,ptitle:"الصقارة تراث أصيل",
+passage:"الصقارةُ رياضةٌ عريقةٌ مارسها الآباءُ والأجدادُ في الإماراتِ قرونًا طويلة. وكان الصقّارُ يدرّبُ صقرَه بصبرٍ وأناةٍ حتى يصيدَ له طائرَ الحُبارى في الصحراء.\nوقد أدرجتْ منظمةُ اليونسكو الصقارةَ في قائمةِ التراثِ الثقافيِّ غيرِ الماديّ للبشرية، تقديرًا لقيمتِها الإنسانية. وتحرصُ الدولةُ اليومَ على حمايةِ الصقورِ وإنشاءِ مستشفياتٍ خاصّةٍ لعلاجِها.",
+questions:[
+{s:"الفهم القرائي",p:1,t:"mcq",q:"ما الطائرُ الذي كان الصقّارُ يصيده بصقره؟",o:["الحُبارى","الحمام","النعام","البطّ"],a:0,e:"ورد في النص: «حتى يصيدَ له طائرَ الحُبارى»."},
+{s:"المفردات",p:1,t:"mcq",q:"معنى كلمة «أناة»:",o:["التمهّل وعدم العجلة","السرعة","الغضب","الخوف"],a:0,e:"الأناة: الحِلم والتمهّل."},
+{s:"الفهم القرائي",p:1,t:"tf",q:"أدرجتْ منظمةُ اليونسكو الصقارةَ في قائمةِ التراثِ غيرِ الماديّ.",a:0,e:"صح، كما ورد في الفقرة الثانية."},
+{s:"الفهم القرائي",p:1,t:"mcq",q:"ما الذي يدلّ على اهتمامِ الدولةِ بالصقورِ اليوم؟",o:["إنشاء مستشفيات خاصة لعلاجها","بيعها في الأسواق","إطلاقها في المدن","منع تربيتها"],a:0,e:"ذكر النص إنشاء مستشفيات خاصة لعلاجها."},
+{s:"النحو",t:"mcq",q:"الخبر في جملة «الصقرُ سريعٌ»:",o:["سريعٌ","الصقرُ","لا يوجد خبر","الجملة كلها"],a:0,e:"«الصقرُ» مبتدأ، و«سريعٌ» خبر مرفوع."},
+{s:"النحو",t:"mcq",q:"اسم «إنّ» في جملة «إنّ العلمَ نورٌ»:",o:["العلمَ","نورٌ","إنّ","لا يوجد"],a:0,e:"إنّ تنصب المبتدأ ويسمى اسمها: «العلمَ»."},
+{s:"النحو",t:"mcq",q:"أكمل بالخبر الصحيح: «كان الجوُّ ......»",o:["جميلًا","جميلٌ","جميلٍ","جميلُ"],a:0,e:"كان ترفع المبتدأ وتنصب الخبر، فنقول: جميلًا."},
+{s:"الصرف",t:"mcq",q:"الفعل الماضي من بين الكلمات الآتية:",o:["لعبَ","يلعبُ","العبْ","لاعب"],a:0,e:"«لعبَ» فعل ماضٍ، و«يلعب» مضارع، و«العب» أمر، و«لاعب» اسم."},
+{s:"الإملاء",t:"mcq",q:"اختر الكتابة الصحيحة:",o:["سُؤال","سؤأل","سئوال","سءال"],a:0,e:"الهمزة مضمومة وما قبلها مضموم، فتُكتب على الواو: سُؤال."},
+{s:"الإملاء",t:"mcq",q:"الكلمة التي تبدأ بهمزة وصل:",o:["استماع","أحمد","إسلام","أكرم"],a:0,e:"«استماع» مصدر فعل خماسي، فهمزته همزة وصل."},
+{s:"المفردات",p:1,t:"mcq",q:"مرادف كلمة «عريقة»:",o:["أصيلة قديمة","حديثة","صغيرة","صعبة"],a:0,e:"العريق: الأصيل الضارب في القِدم."},
+{s:"الصرف",p:1,t:"multi",q:"اختر كلمتين جاءتا جمعًا في النص:",o:["صقور","مستشفيات","صحراء","رياضة"],a:[0,1],e:"«صقور» جمع تكسير، و«مستشفيات» جمع مؤنث سالم."}
+]},
+7:{title:"اختبار تدريبي – اللغة العربية",minutes:25,ptitle:"القراءة نافذة على العالم",
+passage:"القراءةُ نافذةٌ يطلُّ منها الإنسانُ على عوالمَ لم يرَها، وجسرٌ يعبرُ عليه إلى عقولِ العلماءِ والأدباءِ في كلّ عصر. ومن اعتادَ القراءةَ منذ صغرِه اتّسعَ خيالُه، وغزُرتْ ألفاظُه، وحسُنَ تعبيرُه.\nولا تقتصرُ القراءةُ على الكتبِ الورقية، بل تشملُ الكتبَ الإلكترونيةَ والمقالاتِ النافعة، شريطةَ أن يختارَ القارئُ ما يفيدُه، وأن يقرأَ بعينٍ ناقدةٍ تميّزُ الصحيحَ من الخطأ.\n\nقال المتنبي:\nأعزُّ مكانٍ في الدُّنى سرجُ سابحٍ ... وخيرُ جليسٍ في الزمانِ كتابُ",
+questions:[
+{s:"الفهم القرائي",p:1,t:"multi",q:"شبّه الكاتبُ القراءةَ بشيئين، اخترهما:",o:["نافذة","جسر","شجرة","بحر"],a:[0,1],e:"«القراءةُ نافذةٌ ... وجسرٌ»."},
+{s:"المفردات",p:1,t:"mcq",q:"معنى «غزُرتْ ألفاظُه»:",o:["كثُرتْ","قلّتْ","ضعُفتْ","اختفتْ"],a:0,e:"غَزُر الشيء: كثُر."},
+{s:"الفهم القرائي",p:1,t:"mcq",q:"ما شرطُ القراءةِ النافعةِ كما يراه الكاتب؟",o:["اختيار المفيد والقراءة بعين ناقدة","القراءة الورقية فقط","القراءة السريعة","كثرة الكتب في البيت"],a:0,e:"«شريطةَ أن يختار القارئ ما يفيده، وأن يقرأ بعين ناقدة»."},
+{s:"الفهم القرائي",p:1,t:"tf",q:"يرى الكاتبُ أنّ القراءةَ تقتصرُ على الكتبِ الورقية.",a:1,e:"خطأ؛ قال: «ولا تقتصرُ القراءةُ على الكتبِ الورقية»."},
+{s:"الأدب",p:1,t:"mcq",q:"ما خيرُ جليسٍ عند المتنبي في البيت؟",o:["الكتاب","الصديق","الفرس","الأمير"],a:0,e:"«وخيرُ جليسٍ في الزمانِ كتابُ»."},
+{s:"الأدب",p:1,t:"mcq",q:"المقصود بـ«سابح» في البيت:",o:["الفرس السريع","السبّاح في البحر","السفينة","الطائر"],a:0,e:"السابح: الفرس الذي يمدّ يديه في الجري كأنه يسبح."},
+{s:"النحو",t:"mcq",q:"نوع «لا» في جملة «لا تُهملْ واجبَك»:",o:["ناهية جازمة","نافية","نافية للجنس","زائدة"],a:0,e:"دخلت على المضارع فجزمته وأفادت النهي."},
+{s:"النحو",t:"mcq",q:"الفعل المضارع المجزوم:",o:["لم يكتبْ","لن يكتبَ","يكتبُ","كي يكتبَ"],a:0,e:"«لم» حرف جزم، أما «لن» و«كي» فناصبان."},
+{s:"النحو",t:"mcq",q:"علامة رفع «المعلمون» في «حضرَ المعلمون»:",o:["الواو","الضمة","الألف","النون"],a:0,e:"جمع المذكر السالم يُرفع بالواو."},
+{s:"النحو",t:"mcq",q:"المفعول به في «قرأَ الطالبُ قصةً ممتعةً»:",o:["قصةً","ممتعةً","الطالبُ","قرأ"],a:0,e:"«قصةً» مفعول به منصوب، و«ممتعةً» نعت."},
+{s:"الإملاء",t:"mcq",q:"اختر الكتابة الصحيحة للهمزة المتطرفة:",o:["مبدأ","مبدء","مبداء","مبدئ"],a:0,e:"ما قبل الهمزة مفتوح، فتُكتب على الألف."},
+{s:"الإملاء",t:"mcq",q:"اختر الكلمة المكتوبة كتابةً صحيحة:",o:["دعا","دعى","رما","سعا"],a:0,e:"«دعا» أصل ألفها واو (يدعو) فتُكتب قائمة، أما «رمى» و«سعى» فتُكتبان بالياء."}
+]},
+8:{title:"اختبار تدريبي – اللغة العربية",minutes:25,ptitle:"الغوص على اللؤلؤ",
+passage:"عاشَ أهلُ الخليجِ قديمًا على البحر، فكان الغوصُ على اللؤلؤِ مصدرَ رزقِهم الأوّل. وكانت رحلةُ الغوصِ تمتدُّ أشهرًا في قيظِ الصيف، يفارقُ فيها الغوّاصُ أهلَه، ويواجهُ أخطارَ البحرِ وأهوالَه.\nوكان «النوخذة» قائدَ السفينة، يحكمُ أمرَها ويوجّهُ البحّارة، بينما يتولّى «السيب» سحبَ الغوّاصِ بالحبلِ إذا هزَّه طالبًا الصعود.\nومع ظهورِ اللؤلؤِ الصناعيّ في القرنِ العشرين تراجعتْ هذه المهنة، لكنّها بقيتْ حاضرةً في ذاكرةِ الأجيالِ وأغانيها.",
+questions:[
+{s:"الفهم القرائي",p:1,t:"mcq",q:"مَن قائدُ سفينةِ الغوص؟",o:["النوخذة","السيب","الغوّاص","التاجر"],a:0,e:"«وكان النوخذة قائدَ السفينة»."},
+{s:"المفردات",p:1,t:"mcq",q:"معنى «قيظ»:",o:["شدة الحر","البرد","المطر","الليل"],a:0,e:"القيظ: صميم الصيف وشدة حرّه."},
+{s:"الفهم القرائي",p:1,t:"tf",q:"السيبُ هو الذي يغوصُ لجمعِ اللؤلؤ.",a:1,e:"خطأ؛ السيب يسحب الغوّاص بالحبل، أما الغوص فعمل الغوّاص."},
+{s:"الفهم القرائي",p:1,t:"mcq",q:"ما سببُ تراجعِ مهنةِ الغوصِ كما ورد في النص؟",o:["ظهور اللؤلؤ الصناعي","قلة البحّارة","ارتفاع الحرارة","غرق السفن"],a:0,e:"«ومع ظهور اللؤلؤ الصناعي ... تراجعت هذه المهنة»."},
+{s:"النحو",t:"mcq",q:"الحال في جملة «عادَ الغوّاصُ مبتسمًا»:",o:["مبتسمًا","الغوّاصُ","عادَ","لا يوجد"],a:0,e:"«مبتسمًا» تبيّن هيئة الغوّاص وقت العودة."},
+{s:"النحو",t:"mcq",q:"التمييز في جملة «اشتريتُ عشرين كتابًا»:",o:["كتابًا","عشرين","اشتريتُ","التاء"],a:0,e:"«كتابًا» تمييز يوضّح المعدود المبهم."},
+{s:"النحو",t:"mcq",q:"نوع الخبر في «البحرُ أمواجُه عاليةٌ»:",o:["جملة اسمية","مفرد","جملة فعلية","شبه جملة"],a:0,e:"الخبر «أمواجُه عاليةٌ» جملة اسمية في محل رفع."},
+{s:"النحو",t:"mcq",q:"إعراب «الغوّاصين» في «رأيتُ الغوّاصين»:",o:["مفعول به منصوب بالياء","فاعل مرفوع بالواو","مفعول به منصوب بالفتحة","اسم مجرور بالياء"],a:0,e:"جمع مذكر سالم يُنصب بالياء."},
+{s:"الصرف",t:"mcq",q:"الوزن الصرفي لكلمة «مَكتَب»:",o:["مَفْعَل","فاعِل","مَفْعول","فَعيل"],a:0,e:"م + ك ت ب = مَفْعَل."},
+{s:"الصرف",t:"mcq",q:"اسم الفاعل من الفعل «غاصَ»:",o:["غائص","مغوص","غوص","مغاص"],a:0,e:"من الثلاثي على وزن فاعل، وتُقلب العين همزة: غائص. أما «غوّاص» فصيغة مبالغة."},
+{s:"البلاغة",t:"mcq",q:"في عبارة «البحرُ كريمٌ يهبُ الناسَ رزقَهم» صورةٌ بيانية نوعها:",o:["استعارة مكنية","تشبيه بليغ","كناية","جناس"],a:0,e:"شُبّه البحر بإنسان كريم، وحُذف المشبه به ورُمز إليه بصفة من صفاته."},
+{s:"البلاغة",t:"mcq",q:"نوع التشبيه في «الغوّاصُ كالسمكةِ في الماء»:",o:["مرسل مجمل","بليغ","مرسل مفصل","مؤكد مفصل"],a:0,e:"ذُكرت الأداة (مرسل) وحُذف وجه الشبه (مجمل)."}
+]},
+9:{title:"اختبار تدريبي – اللغة العربية",minutes:25,ptitle:"الطاقة الشمسية في الإمارات",
+passage:"لم تعدِ الطاقةُ الشمسيةُ حلمًا بعيدًا، بل غدتْ واقعًا ملموسًا في دولةِ الإمارات، التي تتمتّعُ بشمسٍ ساطعةٍ معظمَ أيامِ السنة.\nوقد أدركتِ الدولةُ مبكّرًا أنّ النفطَ ثروةٌ ناضبة، فاتّجهتْ إلى مصادرِ الطاقةِ النظيفةِ والمتجدّدة، وأنشأتْ مشروعاتٍ كبرى، من أبرزِها مجمّعُ محمد بن راشد آل مكتوم للطاقة الشمسية في دبي.\nولا تقتصرُ فوائدُ هذه الطاقةِ على حمايةِ البيئةِ من التلوّث، بل تمتدُّ إلى توفيرِ فرصِ عملٍ جديدة، وتنويعِ مصادرِ الاقتصاد، وضمانِ حقِّ الأجيالِ القادمةِ في العيشِ الكريم.",
+questions:[
+{s:"المفردات",p:1,t:"mcq",q:"معنى «ناضبة» في النص:",o:["ستنفد يومًا ما","متجددة","ثمينة","كثيرة"],a:0,e:"نَضَبَ الماء: غار وذهب؛ والثروة الناضبة تنفد."},
+{s:"الفهم القرائي",p:1,t:"multi",q:"من فوائد الطاقة الشمسية في النص (اختر إجابتين):",o:["حماية البيئة من التلوث","توفير فرص عمل جديدة","زيادة استهلاك النفط","خفض درجات الحرارة"],a:[0,1],e:"ذكر النص حماية البيئة وفرص العمل وتنويع الاقتصاد."},
+{s:"الفهم القرائي",p:1,t:"mcq",q:"ما وظيفةُ عبارة «بل تمتدُّ إلى...» في الفقرة الأخيرة؟",o:["توسيع الفكرة بإضافة فوائد أخرى","نفي الفكرة السابقة","تعليل ما سبق","طرح سؤال"],a:0,e:"«بل» هنا للإضراب الانتقالي، تنقل إلى فوائد أخرى دون إلغاء ما قبلها."},
+{s:"الفهم القرائي",p:1,t:"tf",q:"يرى الكاتبُ أنّ الطاقةَ الشمسيةَ ما زالتْ حلمًا بعيدًا.",a:1,e:"خطأ؛ «لم تعد حلمًا بعيدًا، بل غدت واقعًا ملموسًا»."},
+{s:"النحو",t:"mcq",q:"الفعل «غدا» في «غدتْ واقعًا» من:",o:["كان وأخواتها","إنّ وأخواتها","ظنّ وأخواتها","حروف الجر"],a:0,e:"غدا فعل ناسخ من أخوات كان، و«واقعًا» خبرها."},
+{s:"النحو",t:"mcq",q:"إعراب «ثروةٌ» في «أنّ النفطَ ثروةٌ ناضبةٌ»:",o:["خبر أنّ مرفوع","اسم أنّ منصوب","مبتدأ مرفوع","نعت مرفوع"],a:0,e:"«النفطَ» اسم أنّ، و«ثروةٌ» خبرها مرفوع."},
+{s:"النحو",t:"mcq",q:"المفعول لأجله في «وقفَ الطلابُ احترامًا للمعلّم»:",o:["احترامًا","الطلابُ","للمعلّم","وقفَ"],a:0,e:"«احترامًا» مصدر يبيّن سبب الوقوف."},
+{s:"النحو",t:"mcq",q:"الاسم الممنوع من الصرف:",o:["مساجد","رجال","أقلام","كُتُب"],a:0,e:"«مساجد» على صيغة منتهى الجموع (مفاعل)."},
+{s:"الصرف",t:"mcq",q:"المصدر من الفعل «انطلقَ»:",o:["انطلاق","إطلاق","منطلق","تطلّق"],a:0,e:"وزن انفعل مصدره انفعال: انطلاق."},
+{s:"الصرف",t:"mcq",q:"اسم المفعول من «استخدمَ»:",o:["مُستخدَم","مُستخدِم","استخدام","مخدوم"],a:0,e:"من غير الثلاثي: على وزن المضارع بإبدال حرفه ميمًا مضمومة وفتح ما قبل الآخر."},
+{s:"البلاغة",t:"mcq",q:"نوع الأسلوب في «ما أجملَ الشمسَ!»:",o:["تعجّب","استفهام","نداء","أمر"],a:0,e:"على صيغة «ما أفعلَه» القياسية للتعجب."},
+{s:"البلاغة",p:1,t:"mcq",q:"العلاقة بين «حلمًا» و«واقعًا»:",o:["طباق","جناس","سجع","ترادف"],a:0,e:"كلمتان متضادتان في المعنى، وهذا طباق."}
+]},
+10:{title:"اختبار تدريبي – اللغة العربية",minutes:25,ptitle:"في فوائد السفر",
+passage:"قال الإمام الشافعي:\nتغرّبْ عن الأوطانِ في طلبِ العُلا ... وسافرْ ففي الأسفارِ خمسُ فوائدِ\nتفرُّجُ همٍّ واكتسابُ معيشةٍ ... وعلمٌ وآدابٌ وصحبةُ ماجدِ",
+poem:true,
+questions:[
+{s:"الأدب",p:1,t:"mcq",q:"كم فائدةً للسفرِ ذكرها الشاعر؟",o:["خمس","ثلاث","أربع","سبع"],a:0,e:"«ففي الأسفار خمسُ فوائد»."},
+{s:"الأدب",p:1,t:"multi",q:"من فوائد السفر في البيتين (اختر إجابتين):",o:["تفرّج الهمّ","صحبة الماجد","كثرة الراحة","الشهرة"],a:[0,1],e:"الفوائد: تفرّج الهم، واكتساب المعيشة، والعلم، والآداب، وصحبة الماجد."},
+{s:"المفردات",p:1,t:"mcq",q:"معنى «ماجد»:",o:["كريم شريف","غنيّ","مسافر","عالِم"],a:0,e:"الماجد: الكريم الشريف."},
+{s:"البلاغة",p:1,t:"mcq",q:"الغرض من الأمر في «تغرّبْ ... وسافرْ»:",o:["النصح والإرشاد","التهديد","التعجيز","الدعاء"],a:0,e:"الشاعر ينصح القارئ ويرشده إلى السفر."},
+{s:"النحو",p:1,t:"mcq",q:"إعراب «خمسُ» في «ففي الأسفارِ خمسُ فوائدِ»:",o:["مبتدأ مؤخر مرفوع","خبر مرفوع","فاعل مرفوع","نعت مرفوع"],a:0,e:"شبه الجملة «في الأسفار» خبر مقدم، و«خمسُ» مبتدأ مؤخر."},
+{s:"النحو",t:"mcq",q:"جملة «يفيدُ القارئَ» في «قرأتُ كتابًا يفيدُ القارئَ» إعرابها:",o:["في محل نصب نعت","في محل نصب حال","في محل رفع خبر","في محل نصب مفعول به"],a:0,e:"الجملة بعد النكرة نعت، و«كتابًا» منصوب فهي في محل نصب."},
+{s:"النحو",t:"mcq",q:"«إذا» في جملة «إذا اجتهدتَ نجحتَ»:",o:["أداة شرط غير جازمة","أداة شرط جازمة","حرف نفي","حرف جر"],a:0,e:"إذا ظرف لما يُستقبل من الزمان متضمّن معنى الشرط، غير جازم."},
+{s:"النحو",t:"mcq",q:"حكم المستثنى في «نجحَ الطلابُ إلّا طالبًا»:",o:["واجب النصب","جائز النصب والإتباع","يُعرب حسب موقعه","مجرور دائمًا"],a:0,e:"الكلام تام مثبت، فيجب نصب المستثنى بإلّا."},
+{s:"الصرف",t:"mcq",q:"اسم الآلة من بين الكلمات الآتية:",o:["مِنشار","منشور","ناشر","انتشار"],a:0,e:"«مِنشار» على وزن مِفعال من أوزان اسم الآلة."},
+{s:"الصرف",t:"mcq",q:"اسم التفضيل من «كرُمَ»:",o:["أكرم","كريم","مُكرَم","كرامة"],a:0,e:"اسم التفضيل على وزن أفعل: أكرم."},
+{s:"البلاغة",t:"mcq",q:"نوع التشبيه في «العلمُ نورٌ»:",o:["بليغ","مرسل","تمثيلي","ضمني"],a:0,e:"حُذفت الأداة ووجه الشبه."},
+{s:"البلاغة",t:"mcq",q:"في «رأيتُ أسدًا يخطبُ في الناس» صورة بيانية نوعها:",o:["استعارة تصريحية","استعارة مكنية","تشبيه بليغ","كناية"],a:0,e:"صُرّح بالمشبه به (الأسد) وحُذف المشبه (الرجل الشجاع)، والقرينة «يخطب»."}
+]},
+11:{title:"اختبار تدريبي – اللغة العربية",minutes:30,ptitle:"الذكاء الاصطناعي ولغتنا",
+passage:"يرى بعضُهم أنّ الذكاءَ الاصطناعيَّ سيُضعفُ لغتَنا العربية، إذ يعتمدُ الطلابُ عليه في الكتابةِ فتضعفُ مهاراتُهم. غيرَ أنّ هذا الرأيَ يغفلُ جانبًا مهمًّا؛ فالأداةُ لا تُضعفُ صاحبَها إلّا إذا أساءَ استخدامَها.\nوالذكاءُ الاصطناعيُّ - إن أحسنّا توظيفَه - قادرٌ على أن يخدمَ العربية: يصحّحُ الأخطاء، ويشرحُ القواعد، ويقرّبُ التراثَ إلى القارئِ المعاصر.\nفالمسؤوليةُ إذن مسؤوليتُنا نحن: أن نتعلّمَ كيف نستفيدُ منه دونَ أن نتخلّى عن جهدِنا وتفكيرِنا.",
+questions:[
+{s:"الفهم القرائي",p:1,t:"mcq",q:"نمط هذا النص:",o:["حِجاجي","سردي","وصفي","حواري"],a:0,e:"يعرض رأيًا ويردّ عليه بالحجج ليصل إلى نتيجة."},
+{s:"الفهم القرائي",p:1,t:"mcq",q:"ما الرأيُ الذي يردُّ عليه الكاتب؟",o:["أن الذكاء الاصطناعي سيُضعف العربية","أن القراءة مفيدة","أن التراث صعب","أن القواعد كثيرة"],a:0,e:"افتتح النص بهذا الرأي ثم ردّ عليه بـ«غير أنّ»."},
+{s:"الفهم القرائي",p:1,t:"mcq",q:"وظيفة «غيرَ أنّ» في النص:",o:["الاستدراك تمهيدًا لرأي الكاتب","التعليل","التمثيل","التلخيص"],a:0,e:"تستدرك على الرأي السابق وتمهّد للرأي المخالف."},
+{s:"الفهم القرائي",p:1,t:"tf",q:"يرى الكاتبُ أنّ المسؤوليةَ تقعُ على الذكاءِ الاصطناعيّ نفسِه.",a:1,e:"خطأ؛ «فالمسؤوليةُ إذن مسؤوليتُنا نحن»."},
+{s:"النحو",p:1,t:"mcq",q:"«إنْ» في «إن أحسنّا توظيفَه»:",o:["أداة شرط جازمة","أداة شرط غير جازمة","حرف توكيد ونصب","حرف نفي"],a:0,e:"«إنْ» حرف شرط جازم يجزم فعلين."},
+{s:"النحو",p:1,t:"mcq",q:"إعراب «قادرٌ» في «والذكاءُ الاصطناعيُّ ... قادرٌ»:",o:["خبر المبتدأ مرفوع","نعت مرفوع","فاعل مرفوع","حال"],a:0,e:"المبتدأ «الذكاءُ» وخبره «قادرٌ»، وما بينهما جملة اعتراضية."},
+{s:"النحو",p:1,t:"mcq",q:"«نحن» في «مسؤوليتُنا نحن»:",o:["توكيد لفظي للضمير المتصل","مبتدأ","فاعل","بدل"],a:0,e:"يؤكَّد الضمير المتصل «نا» بالضمير المنفصل «نحن» توكيدًا لفظيًا."},
+{s:"النحو",t:"mcq",q:"إعراب «محمدًا» في «أكرمتُ الطالبَ محمدًا»:",o:["بدل مطابق منصوب","نعت منصوب","حال منصوبة","تمييز منصوب"],a:0,e:"«محمدًا» هو الطالب نفسه، فهو بدل مطابق (كل من كل)."},
+{s:"الصرف",t:"mcq",q:"المصدر الصناعي من بين الكلمات الآتية:",o:["إنسانية","إنسان","أُنس","مؤانسة"],a:0,e:"يُصاغ بزيادة ياء مشددة وتاء: إنسان ← إنسانية."},
+{s:"الصرف",t:"mcq",q:"صيغة المبالغة من بين الكلمات الآتية:",o:["فهّام","فاهم","مفهوم","فَهْم"],a:0,e:"«فهّام» على وزن فعّال، وهو من أوزان صيغ المبالغة."},
+{s:"البلاغة",t:"mcq",q:"«فلانٌ كثيرُ الرماد» كنايةٌ عن:",o:["الكرم","البخل","الفقر","الكسل"],a:0,e:"كثرة الرماد تعني كثرة إيقاد النار للضيوف، فهي كناية عن الكرم."},
+{s:"البلاغة",p:1,t:"mcq",q:"الأسلوب في «الأداةُ لا تُضعفُ صاحبَها إلّا إذا أساءَ استخدامَها»:",o:["قصر بالنفي والاستثناء","تعجّب","نداء","مدح وذم"],a:0,e:"اجتمع النفي «لا» والاستثناء «إلّا» لإفادة القصر."}
+]},
+12:{title:"اختبار تدريبي – اللغة العربية",minutes:30,ptitle:"لغتنا هويتنا",
+passage:"اللغةُ ليستْ أداةَ تواصلٍ فحسب، بل هي وعاءُ الفكرِ وذاكرةُ الأمّة؛ تحفظُ تاريخَها، وتصونُ قيمَها، وتنقلُ تجاربَها من جيلٍ إلى جيل. ومن هنا كان الحرصُ على العربيةِ حرصًا على الهويةِ نفسِها.\nوليس معنى ذلك أن ننغلقَ على أنفسِنا، فتعلُّمُ اللغاتِ الأخرى نافذةٌ على العالم، وإنما المقصودُ ألّا تطغى لغةٌ على لغتِنا في بيوتِنا ومدارسِنا، وأن نعتزَّ بها اعتزازَنا بأوطانِنا.\n\nقال أبو تمّام:\nالسيفُ أصدقُ إنباءً من الكتبِ ... في حدِّه الحدُّ بين الجِدِّ واللعبِ",
+questions:[
+{s:"الفهم القرائي",p:1,t:"mcq",q:"الفكرةُ المحوريةُ للنص:",o:["الاعتزاز بالعربية حفاظًا على الهوية دون انغلاق","ترك تعلم اللغات الأخرى","صعوبة اللغة العربية","تاريخ الكتابة العربية"],a:0,e:"يربط الكاتب العربية بالهوية، وينفي أن يعني ذلك الانغلاق."},
+{s:"الفهم القرائي",p:1,t:"tf",q:"يدعو الكاتبُ إلى تركِ تعلّمِ اللغاتِ الأخرى.",a:1,e:"خطأ؛ يرى أن تعلّمها «نافذة على العالم»."},
+{s:"المفردات",p:1,t:"mcq",q:"معنى «تطغى» في النص:",o:["تتجاوز الحدّ وتسيطر","تضعف","تختفي","تتساوى"],a:0,e:"طغى الشيء: جاوز الحدّ."},
+{s:"البلاغة",p:1,t:"mcq",q:"نوع الصورة في «هي وعاءُ الفكر»:",o:["تشبيه بليغ","استعارة مكنية","كناية","مجاز مرسل"],a:0,e:"ذُكر المشبه (هي) والمشبه به (وعاء) وحُذفت الأداة ووجه الشبه."},
+{s:"النحو",p:1,t:"mcq",q:"إعراب «اعتزازَنا» في «أن نعتزَّ بها اعتزازَنا بأوطانِنا»:",o:["مفعول مطلق مبيّن للنوع","مفعول به","مفعول لأجله","حال"],a:0,e:"مصدر من لفظ الفعل، أُضيف فبيّن نوع الاعتزاز."},
+{s:"النحو",p:1,t:"mcq",q:"«ليس» في «اللغةُ ليستْ أداةَ تواصل»:",o:["فعل ماضٍ ناقص جامد","حرف نفي","فعل مضارع","اسم"],a:0,e:"ليس من أخوات كان، فعل ماضٍ ناقص لا يتصرف."},
+{s:"النحو",p:1,t:"mcq",q:"إعراب «تطغى» في «ألّا تطغى لغةٌ»:",o:["مضارع منصوب بأنْ وعلامته الفتحة المقدرة","مضارع مجزوم بلا الناهية","مضارع مرفوع","مضارع مجزوم بحذف حرف العلة"],a:0,e:"«ألّا» = أنْ الناصبة + لا النافية، والفتحة مقدرة على الألف."},
+{s:"النحو",t:"mcq",q:"الاسم الموصول في «الذين يجتهدون ينجحون»:",o:["الذين","يجتهدون","ينجحون","الواو"],a:0,e:"«الذين» اسم موصول لجمع المذكر العاقل."},
+{s:"النحو",p:1,t:"mcq",q:"إعراب «إنباءً» في بيت أبي تمّام:",o:["تمييز منصوب","مفعول به","حال","مفعول مطلق"],a:0,e:"جاء بعد اسم التفضيل «أصدق» ليزيل إبهامه."},
+{s:"البلاغة",p:1,t:"mcq",q:"المحسّن البديعي بين «الجِدّ» و«اللعب»:",o:["طباق","جناس","مقابلة","سجع"],a:0,e:"كلمتان متضادتان في المعنى."},
+{s:"البلاغة",p:1,t:"mcq",q:"المحسّن البديعي بين «حدِّه» و«الحدّ»:",o:["جناس تام","طباق","جناس ناقص","ترادف"],a:0,e:"اتفقتا في الحروف واختلفتا في المعنى: حدّ السيف (طرفه القاطع)، والحدّ (الفاصل)."},
+{s:"الأدب",t:"mcq",q:"ينتمي الشاعر أبو تمّام إلى العصر:",o:["العباسي","الجاهلي","الأموي","الحديث"],a:0,e:"أبو تمّام (حبيب بن أوس الطائي) من أعلام الشعر العباسي."}
+]}
+};
+
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const AR=n=>String(n);
+const GN={5:"الخامس",6:"السادس",7:"السابع",8:"الثامن",9:"التاسع",10:"العاشر",11:"الحادي عشر",12:"الثاني عشر"};
+const KEYS=["أ","ب","ج","د","هـ","و"];
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let S=null,tick=null;
+
+function show(v){$("#home-hero").hidden=v!=="home";$("#home").hidden=v!=="home";$("#exam").hidden=v!=="exam";$("#result").hidden=v!=="result";document.querySelector("footer").hidden=v==="exam";window.scrollTo(0,0)}
+
+function renderHome(){
+  const best=store.get("shoula-best")||{};
+  $("#ggrid").innerHTML=Object.keys(EXAMS).map(g=>{const E=EXAMS[g];const b=best[g];
+    return `<button class="gcard" data-g="${g}"><span class="gn">الصف ${GN[g]}</span><span class="meta">${E.questions.length} سؤالًا · ${E.minutes} دقيقة</span><span class="meta">${esc(E.ptitle)}</span>${b!=null?`<span class="best">أفضل نتيجة: ${b}%</span>`:""}<span class="go">ابدأ الاختبار ←</span></button>`}).join("");
+  const n=store.get("shoula-name");if(n&&!$("#sname").value)$("#sname").value=n;
+  show("home");
+}
+
+function start(g){
+  const name=$("#sname").value.trim();store.set("shoula-name",name);
+  const E=EXAMS[g];
+  S={g,E,name,idx:0,ans:{},flags:new Set(),end:Date.now()+E.minutes*60000};
+  $("#etitle").textContent=`الصف ${GN[g]} · ${E.title}`;
+  $("#ewho").textContent=name?`الطالب: ${name}`:"";
+  show("exam");renderQ();
+  clearInterval(tick);tick=setInterval(time,1000);time();
+}
+
+function time(){
+  const r=Math.max(0,Math.round((S.end-Date.now())/1000));
+  const m=Math.floor(r/60),s=r%60;
+  const el=$("#etimer");el.textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+  el.classList.toggle("low",r<=120);
+  if(r===0){clearInterval(tick);finish(true)}
+}
+
+function answered(i){const a=S.ans[i];return Array.isArray(a)?a.length>0:a!=null}
+
+function renderNav(){
+  const Q=S.E.questions;
+  $("#nums").innerHTML=Q.map((_,i)=>`<button data-i="${i}" class="${answered(i)?"ans":""} ${i===S.idx?"cur":""} ${S.flags.has(i)?"flg":""}" aria-label="السؤال ${i+1}">${i+1}</button>`).join("");
+  const n=Q.filter((_,i)=>answered(i)).length;
+  $("#pbar").style.width=(n/Q.length*100)+"%";
+  $("#ptxt").textContent=`أُجيب عن ${n} من ${Q.length}`;
+}
+
+function renderQ(){
+  const Q=S.E.questions,q=Q[S.idx],i=S.idx;
+  const opts=q.t==="tf"?["صح","خطأ"]:q.o;
+  const cur=S.ans[i];
+  const isSel=k=>q.t==="multi"?(cur||[]).includes(k):cur===k;
+  const typeTxt=q.t==="multi"?`اختر ${q.a.length} إجابات صحيحة`:q.t==="tf"?"اختر: صح أو خطأ":"اختر الإجابة الصحيحة";
+  const pas=q.p?`<details class="passage" open><summary>${S.E.poem?"اقرأ الأبيات":"اقرأ النص"}: ${esc(S.E.ptitle)}</summary><div class="ptxt ${S.E.poem?"poem":""}">${esc(S.E.passage)}</div></details>`:"";
+  $("#qcard").innerHTML=`
+    <div class="qhead"><span class="chip">السؤال ${i+1} من ${Q.length} · ${esc(q.s)}</span>
+    <button class="flagbtn" id="bflag" aria-pressed="${S.flags.has(i)}">${S.flags.has(i)?"معلَّم للمراجعة":"علّم للمراجعة"}</button></div>
+    ${pas}
+    <div class="qtext">${esc(q.q)}</div><div class="qtype">${typeTxt}</div>
+    <div class="opts" role="${q.t==="multi"?"group":"radiogroup"}">${opts.map((o,k)=>`<button class="opt ${q.t==="multi"?"multi":""} ${isSel(k)?"sel":""}" data-k="${k}" role="${q.t==="multi"?"checkbox":"radio"}" aria-checked="${isSel(k)}"><span class="k">${KEYS[k]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+    <div class="qfoot"><button class="btn" id="bprev" ${i===0?"disabled":""}>→ السابق</button>
+    ${i===Q.length-1?`<button class="btn pri" id="bend">إنهاء ومراجعة</button>`:`<button class="btn pri" id="bnext">التالي ←</button>`}</div>`;
+  renderNav();
+}
+
+function pick(k){
+  const q=S.E.questions[S.idx];
+  if(q.t==="multi"){const a=new Set(S.ans[S.idx]||[]);a.has(k)?a.delete(k):a.add(k);S.ans[S.idx]=[...a].sort()}
+  else S.ans[S.idx]=k;
+  renderQ();
+}
+
+function modal(title,html,acts){
+  $("#mtitle").textContent=title;$("#mtext").innerHTML=html;
+  $("#macts").innerHTML=acts.map((a,i)=>`<button class="btn ${a.c||""}" data-m="${i}">${a.t}</button>`).join("");
+  $("#macts").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;$("#modal").hidden=true;acts[b.dataset.m].f&&acts[b.dataset.m].f()};
+  $("#modal").hidden=false;$("#macts button").focus();
+}
+
+function askSubmit(){
+  const Q=S.E.questions;const un=Q.length-Q.filter((_,i)=>answered(i)).length;const fl=S.flags.size;
+  modal("تسليم الاختبار؟",`<p style="margin:0">${un?`لديك <b>${un}</b> سؤالًا بلا إجابة.`:"أجبت عن جميع الأسئلة."}${fl?` و<b>${fl}</b> سؤالًا معلَّمًا للمراجعة.`:""}</p><p style="margin:6px 0 0;color:var(--mute)">لا يمكن تعديل الإجابات بعد التسليم.</p>`,
+  [{t:"تسليم",c:"fl",f:()=>finish(false)},{t:"العودة للاختبار"}]);
+}
+
+function correct(q,a){
+  if(q.t==="multi")return Array.isArray(a)&&a.length===q.a.length&&q.a.every(x=>a.includes(x));
+  return a===q.a;
+}
+
+function finish(timeUp){
+  clearInterval(tick);
+  const Q=S.E.questions;let ok=0;const sec={};
+  Q.forEach((q,i)=>{const c=correct(q,S.ans[i]);if(c)ok++;sec[q.s]=sec[q.s]||[0,0];sec[q.s][1]++;if(c)sec[q.s][0]++});
+  const pct=Math.round(ok/Q.length*100);
+  const best=store.get("shoula-best")||{};if(best[S.g]==null||pct>best[S.g]){best[S.g]=pct;store.set("shoula-best",best)}
+  const msg=pct>=90?"أداء متميّز، أحسنت!":pct>=75?"أداء جيد جدًا، واصل التقدّم.":pct>=50?"أداء مقبول، راجع المهارات التي أخطأت فيها.":"تحتاج إلى مزيد من التدريب، راجع الشرح وأعد المحاولة.";
+  const ansTxt=(q,a)=>{const o=q.t==="tf"?["صح","خطأ"]:q.o;if(a==null||(Array.isArray(a)&&!a.length))return"لم تُجب";return Array.isArray(a)?a.map(k=>o[k]).join("، "):o[a]};
+  $("#rwrap").innerHTML=`
+    ${timeUp?`<p class="chip" style="display:inline-block">انتهى الوقت وسُلّم الاختبار تلقائيًا</p>`:""}
+    <div class="rtop"><div class="ring" style="--p:${pct}"><div><div><b>${pct}%</b><div style="color:var(--mute);font-size:15px">${ok} من ${Q.length}</div></div></div></div>
+    <div><h2>${esc(S.name?S.name+"، ":"")}${msg}</h2><p class="sub" style="margin-bottom:14px">الصف ${GN[S.g]} · ${esc(S.E.title)}</p>
+    <div class="secs">${Object.entries(sec).map(([k,[a,b]])=>`<div class="srow"><span>${esc(k)}</span><span class="tr"><span style="width:${a/b*100}%"></span></span><span class="n">${a}/${b}</span></div>`).join("")}</div></div></div>
+    <div class="racts"><button class="btn pri" id="bretry">أعد الاختبار</button><button class="btn" id="bhome">اختر صفًا آخر</button></div>
+    <h3 style="font-size:24px;margin:0">مراجعة الإجابات</h3>
+    <div class="rev">${Q.map((q,i)=>{const c=correct(q,S.ans[i]);return `<div class="ritem ${c?"good":""}"><div class="rq">${i+1}. ${esc(q.q)}</div>
+      <div class="ra">${c?`<span style="color:var(--ok);font-weight:700">✓ إجابة صحيحة:</span> ${esc(ansTxt(q,S.ans[i]))}`:`<span style="color:var(--bad);font-weight:700">✗ إجابتك:</span> ${esc(ansTxt(q,S.ans[i]))}<br><span style="color:var(--ok);font-weight:700">الإجابة الصحيحة:</span> ${esc(ansTxt(q,q.a))}`}</div>
+      <div class="ex">${esc(q.e)}</div></div>`}).join("")}</div>`;
+  show("result");
+}
+
+$("#ggrid").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b)start(b.dataset.g)});
+$("#nums").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b){S.idx=+b.dataset.i;renderQ()}});
+$("#qcard").addEventListener("click",e=>{
+  const o=e.target.closest("[data-k]");if(o)return pick(+o.dataset.k);
+  const id=e.target.closest("button")?.id;
+  if(id==="bprev"&&S.idx>0){S.idx--;renderQ()}
+  if(id==="bnext"){S.idx++;renderQ()}
+  if(id==="bend")askSubmit();
+  if(id==="bflag"){S.flags.has(S.idx)?S.flags.delete(S.idx):S.flags.add(S.idx);renderQ()}
+});
+$("#bsubmit").addEventListener("click",askSubmit);
+$("#rwrap").addEventListener("click",e=>{const id=e.target.closest("button")?.id;if(id==="bretry")start(S.g);if(id==="bhome")renderHome()});
+document.addEventListener("keydown",e=>{
+  if($("#exam").hidden||!$("#modal").hidden||e.target.tagName==="INPUT")return;
+  if(e.key==="ArrowLeft"&&S.idx<S.E.questions.length-1){S.idx++;renderQ()}
+  if(e.key==="ArrowRight"&&S.idx>0){S.idx--;renderQ()}
+});
+$("#blogo").src=$("#logo").src;
+renderHome();
+}
+</script>
+</body>
+</html>
